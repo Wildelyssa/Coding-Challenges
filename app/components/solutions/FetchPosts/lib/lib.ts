@@ -1,3 +1,8 @@
+// constants
+
+export const SORT_BY_ALL_OPTION = "All";
+export const POSTS_PER_PAGE = 20;
+
 // types
 
 export type ApiPost = {
