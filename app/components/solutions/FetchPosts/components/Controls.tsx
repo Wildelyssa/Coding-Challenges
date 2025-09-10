@@ -1,5 +1,5 @@
 import { Dispatch, SetStateAction } from "react";
-import { IPost, getUniqueUserIds } from "../lib/lib";
+import { IPost, SORT_BY_ALL_OPTION, getUniqueUserIds } from "../lib/lib";
 
 const Controls = ({
   posts,
@@ -10,11 +10,7 @@ const Controls = ({
   sortBy: string;
   setSortBy: Dispatch<SetStateAction<string>>;
 }) => {
-  // const filterOptions = getUniqueUserIds(posts);
-  // get numbers 1-10 as strings for the moment
-  const filterOptions = Array.from({ length: 10 }, (_, i) => String(i + 1));
-
-  console.log(filterOptions, "options");
+  const filterOptions = [SORT_BY_ALL_OPTION, ...getUniqueUserIds(posts)];
 
   return (
     <div className="flex flex-row gap-2 p-2 rounded-md">

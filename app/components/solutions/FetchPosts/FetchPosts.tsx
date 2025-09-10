@@ -3,16 +3,17 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Controls from "./components/Controls";
 import Post from "./components/Post";
-import { ApiPost, IPost } from "./lib/lib";
+import { ApiPost, IPost, POSTS_PER_PAGE, SORT_BY_ALL_OPTION } from "./lib/lib";
+
+// this was just a practise exercise, in reality I would not paginate the page. I would implement lazy loaging, and show all of the posts. I would then have a global search or a multiselect filter to search/filter posts by an appropriate prop depending on the project.
 
 const FetchPosts = () => {
-  const [sortBy, setSortBy] = useState<string>("1");
+  const [sortBy, setSortBy] = useState<string>(SORT_BY_ALL_OPTION);
   const [posts, setPosts] = useState<IPost[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
   const [page, setPage] = useState<number>(1);
-  const POSTS_PER_PAGE = 5;
 
   const fetchPosts = useCallback(async () => {
     try {
@@ -47,12 +48,16 @@ const FetchPosts = () => {
   }, [page]);
 
   const postsToDisplay = useMemo(
-    () => posts.filter((post) => post.userId === sortBy),
+    () =>
+      sortBy === SORT_BY_ALL_OPTION
+        ? posts
+        : posts.filter((post) => post.userId === sortBy),
     [posts, sortBy]
   );
 
   useEffect(() => {
     fetchPosts();
+    setSortBy(SORT_BY_ALL_OPTION);
   }, [fetchPosts]);
 
   const pageButtonClasses =
@@ -67,31 +72,38 @@ const FetchPosts = () => {
         </div>
         <div className="flex flex-col gap-2">
           <h2 className="text-lg font-bold">Posts</h2>
-          {loading && (
-            <>
-              {Array.from({ length: 5 }).map((_, index) => (
-                <div key={index} className="bg-white/10 rounded-md h-[148px]" />
+          <div className="flex flex-col gap-2 h-[600px] overflow-y-auto pr-2">
+            {!!loading && (
+              <>
+                {Array.from({ length: 5 }).map((_, index) => (
+                  <div
+                    key={index}
+                    className="bg-white/10 rounded-md h-[148px]"
+                  />
+                ))}
+              </>
+            )}
+            {!!error && (
+              <div className="flex flex-col items-center justify-center text-red-600 w-full h-[740px] bg-white/10">
+                <span className="text-red-600">{error}</span>
+              </div>
+            )}
+            {!loading && !error && postsToDisplay.length === 0 && (
+              <div className=" rounded-md flex flex-col items-center justify-center w-full h-[740px] bg-white/20">
+                <span>No posts found</span>
+              </div>
+            )}
+            {!loading &&
+              !error &&
+              postsToDisplay.map((post) => (
+                <Post
+                  key={post.id}
+                  title={post.title}
+                  body={post.body}
+                  userId={post.userId}
+                />
               ))}
-            </>
-          )}
-          {error && (
-            <div className="flex flex-col items-center justify-center text-red-600 w-full h-[740px] bg-white/10">
-              <span className="text-red-600">{error}</span>
-            </div>
-          )}
-          {!loading && !error && postsToDisplay.length === 0 && (
-            <div className=" rounded-md flex flex-col items-center justify-center w-full h-[740px] bg-white/20">
-              <span>No posts found</span>
-            </div>
-          )}
-          {postsToDisplay.map((post) => (
-            <Post
-              key={post.id}
-              title={post.title}
-              body={post.body}
-              userId={post.userId}
-            />
-          ))}
+          </div>
         </div>
       </>
       <div className="flex flex-row gap-2">
