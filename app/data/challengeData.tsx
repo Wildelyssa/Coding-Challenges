@@ -9,6 +9,7 @@ import PetCollector from "../components/solutions/PetCollector/PetCollector";
 import EventsList from "../components/solutions/EventsList/EventsList";
 import FetchUsers from "../components/solutions/FetchUsers/FetchUsers";
 import FetchPosts from "../components/solutions/FetchPosts/FetchPosts";
+import MoveTigers from "../components/solutions/EvenNumbers/MoveTigers";
 
 export type IChallengeDetails = {
   id: string;
@@ -157,5 +158,16 @@ export const challenges: IChallengeDetails[] = [
       `Add a "Retry" button on errors`,
     ],
     solution: () => <FetchPosts />,
+  },
+  {
+    id: "display-even-numbers",
+    title: `Start with an array of tigers and lions where tigers are placed at even indexes and lions are placed at odd indexes. Create a button which when clicked moves one tiger from the old array to the new array.`,
+    requirements: [
+      "Start with an array of lions and tigers with tigers at even numbers and lions at odd numbers",
+      `Each time the button is clicked the first tiger is removed from the original array and moved into the new array`,
+      "Disable the button once there are no more tigers left in the array",
+      `Bonus: Add a second button which adds all even numbers to the array in one click`,
+    ],
+    solution: () => <MoveTigers />,
   },
 ];
