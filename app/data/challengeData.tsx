@@ -9,7 +9,8 @@ import PetCollector from "../components/solutions/PetCollector/PetCollector";
 import EventsList from "../components/solutions/EventsList/EventsList";
 import FetchUsers from "../components/solutions/FetchUsers/FetchUsers";
 import FetchPosts from "../components/solutions/FetchPosts/FetchPosts";
-import MoveTigers from "../components/solutions/EvenNumbers/MoveTigers";
+import MoveTigers from "../components/solutions/MoveTigers/MoveTigers";
+import EvenNumbers from "../components/solutions/EvenNumbers/EvenNumbers";
 
 export type IChallengeDetails = {
   id: string;
@@ -160,7 +161,7 @@ export const challenges: IChallengeDetails[] = [
     solution: () => <FetchPosts />,
   },
   {
-    id: "display-even-numbers",
+    id: "move-tigers",
     title: `Start with an array of tigers and lions where tigers are placed at even indexes and lions are placed at odd indexes. Create a button which when clicked moves one tiger from the old array to the new array.`,
     requirements: [
       "Start with an array of lions and tigers with tigers at even numbers and lions at odd numbers",
@@ -169,5 +170,15 @@ export const challenges: IChallengeDetails[] = [
       `Bonus: Add a second button which adds all even numbers to the array in one click`,
     ],
     solution: () => <MoveTigers />,
+  },
+  {
+    id: "even-numbers",
+    title: `Start with an array of numbers 1-50. On button click, UI should show even numbers.`,
+    requirements: [
+      "Show full array of numbers 1-50",
+      "Button click should show even numbers in the results array",
+      "Toggle show/hide even numbers in the results array on button click",
+    ],
+    solution: () => <EvenNumbers />,
   },
 ];
