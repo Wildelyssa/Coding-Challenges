@@ -11,6 +11,7 @@ import FetchUsers from "../components/solutions/FetchUsers/FetchUsers";
 import FetchPosts from "../components/solutions/FetchPosts/FetchPosts";
 import MoveTigers from "../components/solutions/MoveTigers/MoveTigers";
 import EvenNumbers from "../components/solutions/EvenNumbers/EvenNumbers";
+import TicTacToe from "../components/solutions/TicTacToe/TicTacToe";
 
 export type IChallengeDetails = {
   id: string;
@@ -180,5 +181,18 @@ export const challenges: IChallengeDetails[] = [
       "Toggle show/hide even numbers in the results array on button click",
     ],
     solution: () => <EvenNumbers />,
+  },
+  {
+    id: "tic-tac-toe",
+    title: `Build a simple Tic-Tac-Toe game`,
+    requirements: [
+      "Show 9 x 9 grid board",
+      "O and X player tokens to be placed on the board",
+      "Shoud not be able to select an already selected square",
+      "Show when there is a win, loss, or draw",
+      "Show a log of the game moves",
+      "Show game over when a win, lose or draw condition is met",
+    ],
+    solution: () => <TicTacToe />,
   },
 ];
